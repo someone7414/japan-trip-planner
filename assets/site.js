@@ -7,6 +7,13 @@
   root.setAttribute("data-lang", lang);
 
   document.addEventListener("DOMContentLoaded", function () {
+    // Translucent header: show its edge only once content scrolls under it.
+    var header = document.querySelector("header.site"), ticking = false;
+    function edge() { ticking = false; if (header) header.classList.toggle("scrolled", window.scrollY > 4); }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(edge); } }, { passive: true });
+    edge();
+    // Lets :active press feedback fire on touch-down in iOS Safari.
+    document.addEventListener("touchstart", function () {}, { passive: true });
     var btn = document.querySelector(".lang-toggle");
     if (btn) {
       btn.addEventListener("click", function () {
