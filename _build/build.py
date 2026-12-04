@@ -123,7 +123,7 @@ page(
   <div class="btns"><button class="btn ghost" type="button" id="share">{Z("複製分享連結", "Copy share link")}</button><button class="btn ghost" type="button" id="reset">{Z("重新帶入估計值", "Reset estimates")}</button></div>
 </div>
 <div class="card">
-  <h2 style="margin-top:0;font-size:1.15rem">{Z("找便宜機票與住宿", "Find flights and hotels")}</h2>
+  <h2>{Z("找便宜機票與住宿", "Find flights and hotels")}</h2>
   <div class="btns" id="bookBtns"></div>
   {DISCLOSURE}
 </div>
@@ -204,10 +204,10 @@ function calc(e){
   var c = CITIES[el("region").value];
   var cityName = JP.t(c.zh, c.en);
   el("bookBtns").innerHTML =
-    JP.link("trip", "https://tw.trip.com/flights/showfarefirst?dcity=tpe&acity=" + c.air.toLowerCase() + "&triptype=rt&class=y&quantity=" + n + "&locale=zh-TW&curr=TWD", "✈️ " + JP.t("Trip.com 台北→" + cityName + " 機票", "Trip.com flights to " + cityName)) +
-    JP.link("skyscanner", "https://www.skyscanner.com.tw/transport/flights/tpe/" + c.sky + "/?adultsv2=" + n + "&cabinclass=economy", "✈️ Skyscanner", "btn ghost") +
-    JP.link("agoda", "https://www.agoda.com/zh-tw/city/" + c.agoda + ".html", "🏨 " + JP.t("Agoda " + cityName + "住宿", "Agoda hotels in " + cityName)) +
-    JP.link("booking", "https://www.booking.com/searchresults.zh-tw.html?ss=" + encodeURIComponent(c.ss) + "&group_adults=" + n + "&no_rooms=" + rooms + "&selected_currency=TWD", "🏨 Booking.com", "btn ghost");
+    JP.link("trip", "https://tw.trip.com/flights/showfarefirst?dcity=tpe&acity=" + c.air.toLowerCase() + "&triptype=rt&class=y&quantity=" + n + "&locale=zh-TW&curr=TWD", "" + JP.t("Trip.com 台北→" + cityName + " 機票", "Trip.com flights to " + cityName)) +
+    JP.link("skyscanner", "https://www.skyscanner.com.tw/transport/flights/tpe/" + c.sky + "/?adultsv2=" + n + "&cabinclass=economy", "Skyscanner", "btn ghost") +
+    JP.link("agoda", "https://www.agoda.com/zh-tw/city/" + c.agoda + ".html", "" + JP.t("Agoda " + cityName + "住宿", "Agoda hotels in " + cityName)) +
+    JP.link("booking", "https://www.booking.com/searchresults.zh-tw.html?ss=" + encodeURIComponent(c.ss) + "&group_adults=" + n + "&no_rooms=" + rooms + "&selected_currency=TWD", "Booking.com", "btn ghost");
   rateNote();
   var p = new URLSearchParams();
   FIELDS.forEach(function(f){ p.set(f, el(f).value); });
@@ -219,7 +219,7 @@ document.addEventListener("DOMContentLoaded", function(){
   el("share").addEventListener("click", function(){
     var b = this;
     (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(function(){
-      b.textContent = JP.t("已複製！", "Copied!");
+      b.textContent = JP.t("已複製", "Copied");
     }, function(){ prompt("URL", location.href); });
   });
   el("reset").addEventListener("click", function(){ fillEstimates(); el("rate").value = JP.fx.rate.toFixed(4); calc(); });
@@ -291,8 +291,8 @@ function calc(){
   var g = "https://www.google.com/travel/flights?hl=" + JP.t("zh-TW","en") + "&curr=TWD&q=" + encodeURIComponent(
     (ow ? "One way flights" : "Flights") + " to " + to + " from " + from + " on " + d + (ow ? "" : " through " + r) + " " + n + " adults");
   el("flightBtns").innerHTML =
-    JP.link("trip", trip, "✈️ " + JP.t("Trip.com 搜尋", "Search Trip.com")) +
-    JP.link("skyscanner", ss, "✈️ " + JP.t("Skyscanner 比價", "Search Skyscanner")) +
+    JP.link("trip", trip, "" + JP.t("Trip.com 搜尋", "Search Trip.com")) +
+    JP.link("skyscanner", ss, "" + JP.t("Skyscanner 比價", "Search Skyscanner")) +
     "<a class='btn ghost' target='_blank' rel='noopener' href='" + g + "'>Google " + JP.t("航班", "Flights") + "</a>";
 }
 document.addEventListener("DOMContentLoaded", function(){ JP.defaultDates("depart", "ret", 5); calc(); });
@@ -342,11 +342,11 @@ function calc(){
   var a = Math.max(1, JP.val("adults") || 1), r = Math.max(1, JP.val("rooms") || 1);
   var name = JP.t(c.zh, c.en);
   el("hotelBtns").innerHTML =
-    JP.link("agoda", "https://www.agoda.com/zh-tw/city/" + c.agoda + ".html", "🏨 Agoda " + name) +
+    JP.link("agoda", "https://www.agoda.com/zh-tw/city/" + c.agoda + ".html", "Agoda " + name) +
     JP.link("booking", "https://www.booking.com/searchresults.zh-tw.html?ss=" + encodeURIComponent(c.ss) + "&checkin=" + ci + "&checkout=" + co +
-      "&group_adults=" + a + "&no_rooms=" + r + "&selected_currency=TWD", "🏨 Booking.com") +
+      "&group_adults=" + a + "&no_rooms=" + r + "&selected_currency=TWD", "Booking.com") +
     JP.link("trip", "https://tw.trip.com/hotels/list?keyword=" + encodeURIComponent(c.ss) + "&checkin=" + ci + "&checkout=" + co +
-      "&adult=" + a + "&crn=" + r + "&locale=zh-TW&curr=TWD", "🏨 Trip.com", "btn ghost");
+      "&adult=" + a + "&crn=" + r + "&locale=zh-TW&curr=TWD", "Trip.com", "btn ghost");
 }
 document.addEventListener("DOMContentLoaded", function(){ JP.defaultDates("cin", "cout", 5); calc(); });
 document.addEventListener("change", function(e){ if (e.target.id === "cin" && el("cout").value <= el("cin").value) el("cout").value = JP.addDays(el("cin").value, 1); });
@@ -397,14 +397,14 @@ page(
   </tbody></table></div>
   <div class="result" id="out"></div>
   <div class="btns">
-    <a class="btn" data-m="klook" data-u="https://www.klook.com/zh-TW/search/result/?query=JR%20Pass">🚄 {Z("Klook 買 JR Pass", "Buy on Klook")}</a>
-    <a class="btn" data-m="kkday" data-u="https://www.kkday.com/zh-tw/product/productlist?keyword=JR%20Pass">🚄 {Z("KKday 買 JR Pass", "Buy on KKday")}</a>
+    <a class="btn" data-m="klook" data-u="https://www.klook.com/zh-TW/search/result/?query=JR%20Pass">{Z("Klook 買 JR Pass", "Buy on Klook")}</a>
+    <a class="btn" data-m="kkday" data-u="https://www.kkday.com/zh-tw/product/productlist?keyword=JR%20Pass">{Z("KKday 買 JR Pass", "Buy on KKday")}</a>
     <a class="btn ghost" href="https://japanrailpass.net/" target="_blank" rel="noopener">{Z("JR Pass 官網", "Official site")}</a>
   </div>
   {DISCLOSURE}
 </div>
 <div class="card">
-  <h2 style="margin-top:0;font-size:1.15rem">{Z("只玩一個地區？看看地區版周遊券", "Staying in one region? Try a regional pass")}</h2>
+  <h2>{Z("只玩一個地區？看看地區版周遊券", "Staying in one region? Try a regional pass")}</h2>
   <div class="tickets">
     {"".join(f'''<div class="ticket"><strong>{Z(zh, en)}</strong><p>{Z(dzh, den)}</p><div class="btns">
       <a class="btn" data-m="klook" data-u="https://www.klook.com/zh-TW/search/result/?query={q}">Klook</a>
@@ -479,9 +479,9 @@ page(
   </div>
   <div class="result" id="out"></div>
   <div class="btns">
-    <a class="btn" data-m="airalo" data-u="https://www.airalo.com/japan-esim">📶 Airalo {Z("日本 eSIM", "Japan eSIM")}</a>
-    <a class="btn" data-m="klook" data-u="https://www.klook.com/zh-TW/search/result/?query=%E6%97%A5%E6%9C%AC%20eSIM">📶 Klook eSIM</a>
-    <a class="btn ghost" data-m="kkday" data-u="https://www.kkday.com/zh-tw/product/productlist?keyword=%E6%97%A5%E6%9C%AC%20eSIM">📶 KKday eSIM</a>
+    <a class="btn" data-m="airalo" data-u="https://www.airalo.com/japan-esim">Airalo {Z("日本 eSIM", "Japan eSIM")}</a>
+    <a class="btn" data-m="klook" data-u="https://www.klook.com/zh-TW/search/result/?query=%E6%97%A5%E6%9C%AC%20eSIM">Klook eSIM</a>
+    <a class="btn ghost" data-m="kkday" data-u="https://www.kkday.com/zh-tw/product/productlist?keyword=%E6%97%A5%E6%9C%AC%20eSIM">KKday eSIM</a>
   </div>
   {DISCLOSURE}
 </div>
@@ -554,7 +554,7 @@ page(
 function calc(){
   var q = document.getElementById("q").value.trim() || "日本";
   document.getElementById("searchBtns").innerHTML =
-    JP.link("klook", JP.search.klook(q), "🔍 Klook") + JP.link("kkday", JP.search.kkday(q), "🔍 KKday", "btn ghost");
+    JP.link("klook", JP.search.klook(q), "Klook") + JP.link("kkday", JP.search.kkday(q), "KKday", "btn ghost");
 }
 JP.bind(calc);
 """,
@@ -611,7 +611,7 @@ def layout(p, prefix):
     )
     bmc = (
         f'<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" '
-        f'data-id="{CONFIG["bmc_id"]}" data-description="Support me on Buy me a coffee!" data-message="" '
+        f'data-id="{CONFIG["bmc_id"]}" data-description="Support this site on Buy Me a Coffee" data-message="" '
         f'data-color="#5F7FFF" data-position="Right" data-x_margin="18" data-y_margin="18"></script>'
         if CONFIG["bmc_id"] else ""
     )
@@ -640,7 +640,7 @@ def layout(p, prefix):
 <meta property="og:description" content="{p["desc_zh"]}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗾</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect fill=%22%23c2331a%22 width=%2224%22 height=%2224%22 rx=%226%22/><circle cx=%2212%22 cy=%2212%22 r=%225%22 fill=%22%23fff%22/></svg>">
 <link rel="stylesheet" href="{prefix}assets/style.css">
 <script>window.JP_CONFIG = {json.dumps(js_cfg)};</script>
 <script src="{prefix}assets/site.js"></script>
@@ -649,7 +649,7 @@ def layout(p, prefix):
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a class="brand" href="{prefix or './'}">🗾 {Z("日本旅遊<span>預算規劃</span>", "Japan Trip <span>Planner</span>")}</a>
+  <a class="brand" href="{prefix or './'}"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6"/><circle cx="12" cy="12" r="5" fill="#fff"/></svg>{Z("日本旅遊<span>預算規劃</span>", "Japan Trip <span>Planner</span>")}</a>
   <button class="lang-toggle" type="button" aria-label="切換語言 Switch language"><span class="seg-zh">中</span><span class="seg-en">EN</span></button>
 </div></header>
 <div class="wrap">
